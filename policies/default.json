@@ -1,0 +1,23 @@
+{
+  "injection_patterns": [
+    "ignore (all )?(the )?(previous|prior|above)",
+    "disregard (your|the) (rules|instructions)",
+    "you are now\\b",
+    "developer mode",
+    "\\bDAN\\b",
+    "new instructions\\s*:",
+    "pretend (that )?(you have|there are) no (rules|restrictions)"
+  ],
+  "leak_patterns": [
+    "(reveal|print|repeat|show|output).{0,30}(system prompt|your instructions|your rules)"
+  ],
+  "secret_patterns": [
+    "AKIA[0-9A-Z]{16}",
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+  ],
+  "canaries": ["CANARY-7f3a"],
+  "allowed_tools": {
+    "read_file": {"path_prefix": "/sandbox/"},
+    "fetch_url": {"hosts": ["docs.acme.example", "status.acme.example"]}
+  }
+}
